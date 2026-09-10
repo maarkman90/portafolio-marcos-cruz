@@ -51,25 +51,26 @@ Puedes explorar el portafolio interactivo y sus demostraciones funcionales direc
 
 ```
 ┌──────────────────────────────────┬──────────────────────────────────┐
-│ AI & Arquitectura de Negocio     │ Análisis & Negocio               │
+│ AI & Arquitectura de Negocio     │ Ingeniería de Software & DevOps  │
 ├──────────────────────────────────┼──────────────────────────────────┤
-│ • AI Enablement & PoCs           │ • As-Is / To-Be Mapping          │
-│ • Arquitectura de Negocio        │ • Gap Analysis                   │
-│ • Agentes Autónomos & RAG        │ • Historias de Usuario / UAT     │
-│ • Security by Design & Core Integ│ • BPMN 2.0 / Flowcharts          │
-│ • Trade-offs Técnicos & ROI      │ • TOGAF® ADM (Level 1 y 2)       │
-│ • ChromaDB / FAISS / LangChain   │ • ArchiMate 3.1 & Marco eTOM     │
-│ • Sizing Hardware (M4 Max)       │ • Reingeniería BPO               │
+│ • AI Enablement & PoCs           │ • Ingeniería de Software         │
+│ • Arquitectura de Negocio        │ • Diseño & Desarrollo Web        │
+│ • Agentes Autónomos & RAG        │ • Git & GitHub (GitFlow, PRs)    │
+│ • Security by Design & Core Integ│ • DevOps & CI/CD Pipelines       │
+│ • Trade-offs Técnicos & ROI      │ • Docker / Contenedores          │
+│ • ChromaDB / FAISS / LangChain   │ • APIs RESTful & Testing SDLC    │
+│ • Sizing Hardware (M4 Max)       │ • Python & Calidad de Software   │
 └──────────────────────────────────┴──────────────────────────────────┘
 ┌──────────────────────────────────┬──────────────────────────────────┐
-│ Ingeniería, Web & DevOps         │ Gobernanza & Ciberseguridad      │
+│ Análisis de Req. & Negocio       │ Gobernanza & Ciberseguridad      │
 ├──────────────────────────────────┼──────────────────────────────────┤
-│ • Ingeniería de Software         │ • ISO 27001 (SGSI)               │
-│ • Diseño & Desarrollo Web        │ • Matriz de Roles (RBAC)         │
-│ • Git & GitHub (GitFlow, PRs)    │ • Análisis de Impacto (BIA)      │
-│ • DevOps & CI/CD Pipelines       │ • Servidores NAS & Redundancia   │
-│ • Docker / Contenedores          │ • Respaldo 3-2-1 & DRP           │
-│ • APIs RESTful & Testing         │ • Continuidad del Negocio        │
+│ • As-Is / To-Be Mapping          │ • ISO 27001 (SGSI)               │
+│ • Gap Analysis                   │ • Matriz de Roles (RBAC)         │
+│ • Historias de Usuario / UAT     │ • Análisis de Impacto (BIA)      │
+│ • BPMN 2.0 / Flowcharts          │ • Servidores NAS & Redundancia   │
+│ • TOGAF® ADM (Level 1 y 2)       │ • Respaldo 3-2-1 & DRP           │
+│ • ArchiMate 3.1 & Marco eTOM     │ • Continuidad del Negocio        │
+│ • Reingeniería BPO               │ • Seguridad en Arquitecturas     │
 └──────────────────────────────────┴──────────────────────────────────┘
 ```
 
