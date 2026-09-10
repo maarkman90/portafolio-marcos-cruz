@@ -7,8 +7,8 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Conectar-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/marcos-cruz-a5695713b)
 [![Email](https://img.shields.io/badge/Email-mark.cos90%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mark.cos90@gmail.com)
 
-**AI Solutions, Enablement Specialist · Arquitectura Empresarial & Cloud**  
-*Diseño arquitecturas empresariales de IA Generativa y Cloud (TOGAF/ArchiMate), orquestación de agentes autónomos, pipelines RAG y servicios desacoplados bajo Security by Design, PoCs, evaluación de ROI e integración con sistemas core.*
+**AI Solutions, Enablement Specialist · Arquitectura de Negocio, Soluciones de IA & Ingeniero de Software**  
+*Diseño arquitecturas de negocio e implementación de IA en arquitecturas empresariales (TOGAF/ArchiMate, agentes autónomos, pipelines RAG, Security by Design, PoCs y ROI) con sólido dominio en Ingeniería de Software, desarrollo web, Git y DevOps.*
 
 </div>
 
@@ -16,19 +16,19 @@
 
 ## 🎯 Perfil y Propuesta de Valor
 
-> *"Mi especialidad core es actuar como AI Solutions, Enablement Specialist, traduciendo capacidades de negocio en arquitecturas escalables de IA Generativa y Cloud, y sirviendo de puente estratégico y técnico entre los objetivos corporativos y los equipos de ingeniería."*
+> *"Mi especialidad core es actuar como AI Solutions, Enablement Specialist, traduciendo capacidades estratégicas de negocio en soluciones escalables de IA Generativa y sirviendo de puente técnico con squads de desarrollo respaldado por sólida ingeniería de software."*
 
-Con más de 8 años de experiencia en TI, lidero el diseño de **Arquitecturas Empresariales de IA Generativa y Cloud** (pipelines RAG, agentes autónomos, microservicios desacoplados y sizing de infraestructura) bajo **Security by Design**, evaluando trade-offs técnicos y retorno de inversión (**ROI**), liderando **PoCs (Pruebas de Concepto)** y gobernando la integración transversal de LLMs con sistemas core legados.
+Con más de 8 años de experiencia en TI, lidero el diseño de **Arquitecturas de Negocio e Implementación de IA en Arquitecturas Empresariales** (pipelines RAG, agentes autónomos, servicios desacoplados y sizing de infraestructura) bajo **Security by Design**, evaluando trade-offs técnicos y retorno de inversión (**ROI**), liderando **PoCs (Pruebas de Concepto)** y gobernando la integración transversal de LLMs con sistemas core legados.
 
-Al mismo tiempo, elimino la brecha tradicional entre negocio y tecnología mediante **análisis riguroso de requerimientos (As-Is, To-Be, Gap Analysis)**, traducción a especificaciones funcionales e historias de usuario listas para desarrollo, y ejecución bajo estándares modernos de **Ingeniería de Software, diseño/desarrollo web, control de versiones con Git, cultura DevOps (CI/CD, Docker)** y marcos internacionales de arquitectura (**TOGAF® 9, ArchiMate 3.1, BPMN 2.0, eTOM**).
+Al mismo tiempo, elimino la brecha tradicional entre negocio y tecnología mediante **sólida formación en Ingeniería de Software**, diseño y desarrollo web, APIs RESTful, control de versiones con **Git**, cultura **DevOps (CI/CD, Docker)** y **análisis riguroso de requerimientos (As-Is, To-Be, Gap Analysis)** bajo marcos internacionales de arquitectura (**TOGAF® 9, ArchiMate 3.1, BPMN 2.0, eTOM**).
 
 ### 🔑 Pilares de Experiencia
 
-1. **AI Solutions, Enablement & Cloud:** Diseño de arquitecturas empresariales de IA Generativa y Cloud bajo TOGAF y ArchiMate, orquestación de agentes autónomos, pipelines RAG on-premise/híbridos, servicios desacoplados, PoCs funcionales, evaluación de trade-offs técnicos/ROI y gobierno de integración con sistemas core legados (BES TELCEL/Huawei).
-2. **Security by Design & Gobernanza:** Principios de soberanía de datos, matrices de control de acceso basadas en roles (RBAC), normas ISO 27001, mitigación de riesgos operativos en el ciclo de vida de IA y análisis BIA/DRP.
-3. **Análisis de Requerimientos & Negocio:** Diagnóstico de estado actual (**As-Is**), diseño de estado futuro (**To-Be**), análisis de brechas (**Gap Analysis**), especificaciones técnicas/funcionales, historias de usuario, criterios de aceptación y modelado BPMN 2.0.
-4. **Ingeniería de Software & Desarrollo Web:** Maquetación e implementación de aplicaciones web modernas, consumo e integración de APIs RESTful, arquitectura modular y testing de calidad (SDLC).
-5. **Control de Versiones & DevOps:** Flujos de trabajo con **Git** (GitFlow, Pull Requests, code reviews), pipelines de integración y despliegue continuo (**CI/CD**), contenerización con **Docker** y ambientes de producción estables.
+1. **Arquitectura de Negocio & Soluciones de IA (Enablement):** Diseño de arquitecturas de negocio bajo TOGAF y ArchiMate, orquestación de agentes autónomos, pipelines RAG on-premise/híbridos, servicios desacoplados, PoCs funcionales, evaluación de trade-offs técnicos/ROI y gobierno de integración con sistemas core legados (BES TELCEL/Huawei).
+2. **Ingeniería de Software & Desarrollo Web:** Maquetación e implementación de aplicaciones web modernas, desarrollo de APIs RESTful, arquitectura modular y testing de calidad (SDLC) con Python.
+3. **Control de Versiones & DevOps:** Flujos de trabajo con **Git** (GitFlow, Pull Requests, code reviews), pipelines de integración y despliegue continuo (**CI/CD**), contenerización con **Docker** y ambientes de producción estables.
+4. **Análisis de Requerimientos & Negocio:** Diagnóstico de estado actual (**As-Is**), diseño de estado futuro (**To-Be**), análisis de brechas (**Gap Analysis**), especificaciones técnicas/funcionales, historias de usuario, criterios de aceptación y modelado BPMN 2.0.
+5. **Arquitectura Empresarial, Ciberseguridad & Gobernanza:** Repositorios corporativos de arquitectura bajo el ciclo TOGAF® ADM (Nivel 1 y 2), modelado ArchiMate 3.1, marco de dominio eTOM (TELCEL/Huawei), control de acceso basado en roles (RBAC) y normas ISO 27001.
 
 ---
 
@@ -51,10 +51,10 @@ Puedes explorar el portafolio interactivo y sus demostraciones funcionales direc
 
 ```
 ┌──────────────────────────────────┬──────────────────────────────────┐
-│ AI Enablement & Arquitectura     │ Análisis & Negocio               │
+│ AI & Arquitectura de Negocio     │ Análisis & Negocio               │
 ├──────────────────────────────────┼──────────────────────────────────┤
 │ • AI Enablement & PoCs           │ • As-Is / To-Be Mapping          │
-│ • Cloud & Servicios Desacoplados │ • Gap Analysis                   │
+│ • Arquitectura de Negocio        │ • Gap Analysis                   │
 │ • Agentes Autónomos & RAG        │ • Historias de Usuario / UAT     │
 │ • Security by Design & Core Integ│ • BPMN 2.0 / Flowcharts          │
 │ • Trade-offs Técnicos & ROI      │ • TOGAF® ADM (Level 1 y 2)       │
