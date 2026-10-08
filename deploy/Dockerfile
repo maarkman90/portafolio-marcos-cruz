@@ -11,6 +11,7 @@ COPY portafolio_marcos_cruz.html /usr/share/nginx/html/index.html
 
 # Copia el CV
 COPY cv_marcos_profesional.html /usr/share/nginx/html/cv_marcos_profesional.html
+COPY CV_Marcos_Cruz_Amaya.docx /usr/share/nginx/html/CV_Marcos_Cruz_Amaya.docx
 
 # Copia robots.txt para SEO
 COPY robots.txt /usr/share/nginx/html/robots.txt

@@ -9,3 +9,6 @@
 
 # Herramientas internas de desarrollo
 .graphify/
+
+# graphify-axet
+.graphify/
