@@ -106,7 +106,7 @@ portafolio-marcos-cruz/
 ## 📬 Contacto Profesional
 
 - **Ubicación / Modalidad:** Ciudad de México, México · 100% Remoto
-- **Idiomas:** Español (Nativo) · Inglés (Técnico / Intermedio)
+- **Idiomas:** Español (Nativo) · Inglés: Técnico (lectura de documentación y comprensión de sesiones)
 - **Correo Electrónico:** [mark.cos90@gmail.com](mailto:mark.cos90@gmail.com)
 - **LinkedIn:** [linkedin.com/in/marcos-cruz-a5695713b](https://linkedin.com/in/marcos-cruz-a5695713b)
 - **GitHub:** [github.com/maarkman90](https://github.com/maarkman90)

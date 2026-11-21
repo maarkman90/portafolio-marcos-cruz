@@ -619,7 +619,7 @@ def build_cv_docx(output_path):
         ),
         (
             "Idiomas",
-            "Español: Nativo  ·  Inglés: Técnico / Intermedio (lectura y documentación técnica fluida)",
+            "Español: Nativo  ·  Inglés: Técnico (lectura de documentación y comprensión de sesiones)",
             ""
         )
     ]
