@@ -1,10 +1,12 @@
+import os
 import docx
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import qn, nsdecls
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls
+
 
 def add_hyperlink(paragraph, url, text, color="1C3D5A", underline=True):
     part = paragraph.part
@@ -24,6 +26,7 @@ def add_hyperlink(paragraph, url, text, color="1C3D5A", underline=True):
     hyperlink.append(new_run)
     paragraph._p.append(hyperlink)
 
+
 def set_cell_margins(cell, top=100, bottom=100, left=140, right=140):
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = parse_xml(f'''
@@ -36,10 +39,12 @@ def set_cell_margins(cell, top=100, bottom=100, left=140, right=140):
     ''')
     tcPr.append(tcMar)
 
+
 def set_cell_shading(cell, color="F4F7F9"):
     tcPr = cell._tc.get_or_add_tcPr()
     shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{color}"/>')
     tcPr.append(shd)
+
 
 def set_cell_border_left(cell, color="1C3D5A", sz="20"):
     tcPr = cell._tc.get_or_add_tcPr()
@@ -53,6 +58,7 @@ def set_cell_border_left(cell, color="1C3D5A", sz="20"):
     ''')
     tcPr.append(tcBorders)
 
+
 def clear_cell_borders(cell):
     tcPr = cell._tc.get_or_add_tcPr()
     tcBorders = parse_xml(f'''
@@ -62,35 +68,37 @@ def clear_cell_borders(cell):
     ''')
     tcPr.append(tcBorders)
 
+
 def add_section_heading(doc, title_text):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(15)
+    p.paragraph_format.space_before = Pt(14)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.keep_with_next = True
-    
+
     run = p.add_run(title_text.upper())
     run.font.name = "Calibri"
     run.font.size = Pt(11.5)
     run.font.bold = True
     run.font.color.rgb = RGBColor(0x1C, 0x3D, 0x5A)
-    
+
     pPr = p._p.get_or_add_pPr()
     pBdr = parse_xml(f'<w:pBdr {nsdecls("w")}><w:bottom w:val="single" w:sz="12" w:space="4" w:color="1C3D5A"/></w:pBdr>')
     pPr.append(pBdr)
     return p
 
+
 def build_cv_docx(output_path):
     doc = Document()
-    
+
     # Page setup
     section = doc.sections[0]
-    section.top_margin = Inches(0.65)
-    section.bottom_margin = Inches(0.65)
+    section.top_margin = Inches(0.6)
+    section.bottom_margin = Inches(0.6)
     section.left_margin = Inches(0.7)
     section.right_margin = Inches(0.7)
     section.page_width = Inches(8.5)
     section.page_height = Inches(11.0)
-    
+
     # Base Normal style
     normal_style = doc.styles['Normal']
     normal_style.font.name = 'Calibri'
@@ -116,7 +124,7 @@ def build_cv_docx(output_path):
     p_title.paragraph_format.space_before = Pt(0)
     p_title.paragraph_format.space_after = Pt(6)
     p_title.paragraph_format.keep_with_next = True
-    r_title = p_title.add_run("AI Solutions, Enablement Specialist · Arquitectura de Negocio & Soluciones de IA · Ingeniero de Software")
+    r_title = p_title.add_run("AI Solutions Architect · Especialista en IA Aplicada & Agentes (AI Office) · Ingeniero de Software Empresarial")
     r_title.font.name = "Calibri"
     r_title.font.size = Pt(10.5)
     r_title.font.bold = True
@@ -130,18 +138,22 @@ def build_cv_docx(output_path):
     add_hyperlink(p_contact, "mailto:mark.cos90@gmail.com", "mark.cos90@gmail.com")
     r_sep1 = p_contact.add_run("   |   ")
     r_sep1.font.color.rgb = RGBColor(0x8A, 0x8F, 0x98)
-    
-    r_loc = p_contact.add_run("Ciudad de México, México")
+
+    r_loc = p_contact.add_run("Ciudad de México, México (100% Remoto)")
     r_loc.font.size = Pt(9.5)
     r_loc.font.color.rgb = RGBColor(0x57, 0x60, 0x6A)
-    
+
     r_sep2 = p_contact.add_run("   |   ")
     r_sep2.font.color.rgb = RGBColor(0x8A, 0x8F, 0x98)
-    add_hyperlink(p_contact, "https://linkedin.com/in/marcos-cruz-a5695713b", "linkedin.com/in/marcos-cruz-a5695713b")
-    
+    add_hyperlink(p_contact, "https://linkedin.com/in/marcos-cruz-a5695713b", "LinkedIn")
+
     r_sep3 = p_contact.add_run("   |   ")
     r_sep3.font.color.rgb = RGBColor(0x8A, 0x8F, 0x98)
-    add_hyperlink(p_contact, "https://github.com/maarkman90", "github.com/maarkman90")
+    add_hyperlink(p_contact, "https://github.com/maarkman90", "GitHub")
+
+    r_sep4 = p_contact.add_run("   |   ")
+    r_sep4.font.color.rgb = RGBColor(0x8A, 0x8F, 0x98)
+    add_hyperlink(p_contact, "https://maarkman90.github.io/portafolio-marcos-cruz/", "Portafolio Web")
 
     pPr = p_contact._p.get_or_add_pPr()
     pBdr = parse_xml(f'<w:pBdr {nsdecls("w")}><w:bottom w:val="single" w:sz="6" w:space="8" w:color="DFDCD5"/></w:pBdr>')
@@ -168,28 +180,30 @@ def build_cv_docx(output_path):
                 run.font.color.rgb = RGBColor(0x1F, 0x23, 0x28) if bold else RGBColor(0x24, 0x29, 0x2F)
 
     summary_parts = [
-        ("AI Solutions & Enablement Specialist", True, RGBColor(0x1C, 0x3D, 0x5A)),
-        (", Consultor en ", False, None),
-        ("Arquitectura de Negocio & Soluciones de IA", True, RGBColor(0x1C, 0x3D, 0x5A)),
-        (" e ", False, None),
-        ("Ingeniero de Software", True, RGBColor(0x1C, 0x3D, 0x5A)),
-        (" con más de 8 años de trayectoria diseñando e implementando sistemas de alto impacto. Especialista en ", False, None),
-        ("Arquitectura Empresarial (TOGAF ADM, ArchiMate 3.1)", True, None),
-        (", traduciendo capacidades estratégicas de negocio en soluciones técnicas escalables e ", False, None),
-        ("implementando IA Generativa en arquitecturas corporativas", True, None),
-        (": orquestación de ", False, None),
-        ("agentes autónomos, pipelines RAG y servicios desacoplados", True, None),
-        (" bajo ", False, None),
-        ("Security by Design", True, None),
-        (". Lidero ", False, None),
-        ("Pruebas de Concepto (PoCs)", True, None),
-        (", evaluando trade-offs técnicos y retorno de inversión (", False, None),
-        ("ROI", True, None),
-        ("), gobernando la integración transversal de LLMs con sistemas core legados (BES TELCEL/Huawei) para acelerar la adopción digital. Como ", False, None),
-        ("Ingeniero de Software y Technical BA", True, None),
-        (", conecto la estrategia de negocio con código robusto en producción: ", False, None),
-        ("desarrollo web, control de versiones con Git, cultura DevOps (CI/CD, Docker)", True, None),
-        (" y metodologías ágiles.", False, None),
+        ("AI Solutions Architect y Especialista de IA en el departamento de AI Office", True, RGBColor(0x1C, 0x3D, 0x5A)),
+        (" con más de 8 años de experiencia en TI y ", False, None),
+        ("desarrollo de software empresarial", True, None),
+        (". Especialista en diseñar y llevar a producción sistemas de ", False, None),
+        ("IA Agéntica (Agentic AI) y arquitecturas RAG", True, RGBColor(0x1C, 0x3D, 0x5A)),
+        (" con ", False, None),
+        ("Python, FastAPI, LangChain, LangGraph y Google ADK", True, None),
+        (", integrando servicios cloud (", False, None),
+        ("Azure OpenAI, AI Foundry, AI Search, AWS y Google Cloud", True, None),
+        (") y despliegues ", False, None),
+        ("On-Premise / Híbridos", True, None),
+        (". Combino ", False, None),
+        ("evaluación y observabilidad de agentes (LLM Evals)", True, None),
+        (", controles ", False, None),
+        ("Human-in-the-Loop (HITL)", True, None),
+        (", ", False, None),
+        ("optimización de costos de inferencia (FinOps de IA)", True, None),
+        (" e integración vía ", False, None),
+        ("APIs REST", True, None),
+        (" con marcos de arquitectura y gobernanza (", False, None),
+        ("TOGAF ADM, ArchiMate 3.1, ISO 27001, Security by Design", True, None),
+        (") para impulsar estrategias ", False, None),
+        ("AI for IT & AI for Business", True, None),
+        (" con ROI medible.", False, None),
     ]
     add_formatted_runs(p_sum, summary_parts)
 
@@ -200,34 +214,35 @@ def build_cv_docx(output_path):
 
     skills_data = [
         (
-            "Arquitectura de Negocio & Soluciones de IA",
-            "Arquitectura de Negocio y Soluciones, Implementación de IA en Arquitecturas Empresariales, AI Enablement Organizacional, Orquestación de Agentes Autónomos, Pipelines RAG On-Premise/Híbridos, Servicios Desacoplados, Integración LLM con Sistemas Core, Evaluación de Trade-offs & ROI, Liderazgo de PoCs, Hardware Sizing (Apple Silicon / M4 Max)."
+            "Agentic AI, Orquestación de LLMs & Cloud AI",
+            "LangChain, LangGraph, Google ADK, Agentes Autónomos & Multi-Agente, Tool Calling & MCP, Human-in-the-Loop (HITL), LLM Evals & Observabilidad, Azure OpenAI / AI Foundry / AI Search, AWS Bedrock, Google Cloud, FinOps de IA & Local SLMs."
         ),
         (
-            "Ingeniería de Software, Web & DevOps",
-            "Ingeniería de Software, Diseño & Desarrollo Web (HTML5/CSS3/JS/APIs REST), Git & GitHub (GitFlow, PRs, versionado), DevOps & Pipelines CI/CD, Contenedores Docker, Testing y Calidad SDLC, Python."
+            "Backend Python, APIs REST & Datos para IA",
+            "Desarrollo de Software Empresarial, Python (FastAPI / Servicios Async), Integración de Sistemas vía APIs REST, Modelado y Disponibilización de Datos, Pipelines RAG (Chunking & Embeddings), SQL Relacional, Vector DBs (ChromaDB / FAISS), Git, GitHub, Docker & CI/CD."
         ),
         (
             "Arquitectura Empresarial, Seguridad & Gobernanza",
-            "TOGAF ADM (Level 1 y 2), ArchiMate 3.1, Security by Design, Soberanía de Datos, Gobernanza de LLMs, ISO 27001 (SGSI), Control de Acceso basado en Roles (RBAC), Marco eTOM, Mitigación de Riesgos Operativos."
+            "TOGAF® ADM (Level 1 y 2), ArchiMate 3.1, Marco eTOM, AI for IT & AI for Business, Security by Design, Guardrails & Protección PII, Soberanía de Datos, ISO 27001 (SGSI), Control de Acceso basado en Roles (RBAC), Mitigación de Riesgos Operativos."
         ),
         (
-            "Análisis de Requerimientos & Negocio (Technical BA)",
-            "Análisis As-Is, To-Be y Gap Analysis, Levantamiento Funcional y No Funcional, Historias de Usuario, Criterios de Aceptación, BPMN 2.0, Reingeniería de Procesos BPO, Gestión de Stakeholders C-Level."
+            "Technical Business Analysis & Liderazgo de PoCs",
+            "Selección de Casos de Uso & Evaluación de ROI, Liderazgo de PoCs a Producción, Análisis As-Is / To-Be / Gap Analysis, Especificaciones Técnicas & Funcionales, Historias de Usuario, Criterios de Aceptación, BPMN 2.0, Gestión de Stakeholders C-Level."
         ),
     ]
 
-    # 3 columns: Left card (3.4 in), Gap (0.3 in), Right card (3.4 in)
     table = doc.add_table(rows=2, cols=3)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
 
     col_widths = [Inches(3.4), Inches(0.3), Inches(3.4)]
-    
     rows_data = [
         (skills_data[0], skills_data[1]),
         (skills_data[2], skills_data[3])
     ]
+
+    for left_skill, right_skill in rows_data:
+        pass
 
     for row_idx, (left_skill, right_skill) in enumerate(rows_data):
         row = table.rows[row_idx]
@@ -300,12 +315,11 @@ def build_cv_docx(output_path):
         tbl.autofit = False
         tbl.rows[0].cells[0].width = Inches(5.1)
         tbl.rows[0].cells[1].width = Inches(2.0)
-        
+
         for cell in tbl.rows[0].cells:
             clear_cell_borders(cell)
             set_cell_margins(cell, top=0, bottom=0, left=0, right=0)
-        
-        # Left: Role Title
+
         p_left = tbl.rows[0].cells[0].paragraphs[0]
         p_left.paragraph_format.space_before = Pt(7)
         p_left.paragraph_format.space_after = Pt(1)
@@ -316,7 +330,6 @@ def build_cv_docx(output_path):
         r_role.font.bold = True
         r_role.font.color.rgb = RGBColor(0x1F, 0x23, 0x28)
 
-        # Right: Period
         p_right = tbl.rows[0].cells[1].paragraphs[0]
         p_right.paragraph_format.space_before = Pt(7)
         p_right.paragraph_format.space_after = Pt(1)
@@ -327,12 +340,11 @@ def build_cv_docx(output_path):
         r_per.font.size = Pt(9.0)
         r_per.font.color.rgb = RGBColor(0x71, 0x80, 0x96)
 
-        # Company row
         p_comp = doc.add_paragraph()
         p_comp.paragraph_format.space_before = Pt(0)
         p_comp.paragraph_format.space_after = Pt(4)
         p_comp.paragraph_format.keep_with_next = True
-        
+
         parts = company_line.split(" · ")
         r_cname = p_comp.add_run(parts[0])
         r_cname.font.name = "Calibri"
@@ -353,7 +365,7 @@ def build_cv_docx(output_path):
         p.paragraph_format.space_before = Pt(1)
         p.paragraph_format.space_after = Pt(2.5)
         p.paragraph_format.line_spacing = 1.15
-        
+
         r_bullet = p.add_run("▪  ")
         r_bullet.font.name = "Calibri"
         r_bullet.font.size = Pt(8)
@@ -371,7 +383,7 @@ def build_cv_docx(output_path):
         p.paragraph_format.left_indent = Inches(0.25)
         p.paragraph_format.space_before = Pt(2)
         p.paragraph_format.space_after = Pt(8)
-        
+
         r_label = p.add_run("Herramientas & Palabras Clave: ")
         r_label.font.name = "Calibri"
         r_label.font.size = Pt(8.5)
@@ -384,62 +396,69 @@ def build_cv_docx(output_path):
         r_val.font.italic = True
         r_val.font.color.rgb = RGBColor(0x71, 0x80, 0x96)
 
-    # 1. NTT DATA
+    # 1. NTT DATA — AI OFFICE
     add_job_header(
         doc,
-        "AI Solutions, Enablement Specialist & Consultor en Arquitectura de Soluciones",
+        "Especialista de IA (AI Office) & Arquitecto de Soluciones",
         "Jun 2021 – Presente",
-        "NTT DATA · México · Rol corporativo principal (tiempo completo)"
+        "NTT DATA · Departamento AI Office · México · Tiempo completo"
     )
     add_bullet_point(doc, [
-        ("Diseño arquitecturas de negocio y soluciones de IA Generativa", True),
-        (", traduciendo capacidades estratégicas en soluciones escalables y gobernadas bajo marcos ", False),
+        ("Diseño, desarrollo e integro agentes de IA y pipelines RAG", True),
+        (" en ecosistemas corporativos con ", False),
+        ("Python, LangChain, LangGraph y Google ADK", True),
+        (", incorporando Tool Calling, controles ", False),
+        ("Human-in-the-Loop (HITL)", True),
+        (", evaluación y observabilidad (", False),
+        ("LLM Evals", True),
+        (") bajo ", False),
+        ("Security by Design", True),
+        (".", False)
+    ])
+    add_bullet_point(doc, [
+        ("Impulso la estrategia global y local AI for IT & AI for Business", True),
+        (" desde el departamento de ", False),
+        ("AI Office", True),
+        (", priorizando casos de uso de alto impacto y traduciendo capacidades de negocio en arquitecturas gobernadas bajo ", False),
         ("TOGAF ADM y ArchiMate 3.1", True),
         (".", False)
     ])
     add_bullet_point(doc, [
-        ("Orquesto agentes autónomos, pipelines RAG y servicios desacoplados", True),
-        (" bajo rigurosos principios de ", False),
-        ("Security by Design", True),
-        (" y soberanía de datos corporativos.", False)
-    ])
-    add_bullet_point(doc, [
-        ("Evalúo trade-offs técnicos y retorno de inversión (ROI)", True),
+        ("Evalúo trade-offs técnicos, FinOps de inferencia y retorno de inversión (ROI)", True),
         (", liderando el desarrollo e iteración de ", False),
-        ("PoCs (Pruebas de Concepto)", True),
-        (" para validar viabilidad técnica antes del paso a producción.", False)
+        ("PoCs funcionales", True),
+        (" para validar calidad, latencia y viabilidad antes del paso a producción.", False)
     ])
     add_bullet_point(doc, [
-        ("Gobierno la integración transversal de LLMs con sistemas core y legados", True),
-        (" (BES TELCEL/Huawei), mitigando riesgos operativos y acelerando la adopción y habilitación digital en la organización.", False)
+        ("Gobierno la integración de LLMs y servicios cloud de IA (Azure OpenAI, AI Foundry, AI Search, AWS, GCP)", True),
+        (" con sistemas core y legados vía ", False),
+        ("APIs REST", True),
+        (", mitigando riesgos operativos y protegiendo datos sensibles (PII).", False)
     ])
     add_bullet_point(doc, [
-        ("Aplico disciplina rigurosa de ", False),
-        ("Ingeniería de Software", True),
-        (" como puente técnico con squads de desarrollo: diseño de arquitectura de aplicaciones, buenas prácticas de código y control de versiones con ", False),
-        ("Git", True),
-        (" en una plataforma corporativa que consolidó ", False),
+        ("Actúo como puente técnico con squads de desarrollo", True),
+        (" aplicando ingeniería de software empresarial (backend Python/FastAPI, Git, Docker y CI/CD) en una plataforma corporativa que consolidó ", False),
         ("más de 3,000 procesos de negocio", True),
         (" y ", False),
-        ("20,000 elementos arquitectónicos", True),
+        ("20,000 activos arquitectónicos", True),
         (".", False)
     ])
-    add_tools_line(doc, "AI Solutions & Enablement, Arquitectura de Negocio, Implementación de IA, TOGAF ADM, ArchiMate 3.1, Agentes Autónomos, RAG Pipelines, Security by Design, PoCs & ROI, Ingeniería de Software, Git, Python")
+    add_tools_line(doc, "AI Office, Agentic AI, LangChain, LangGraph, Google ADK, LLM Evals & Observabilidad, HITL, Azure OpenAI, AI Search, RAG, APIs REST, FastAPI, Python, TOGAF ADM, ArchiMate 3.1, Security by Design, FinOps & ROI")
 
-    # 2. CALLOUT CONSULTORÍA INDEPENDIENTE (Using 1-cell Table for Perfect Padding & Rendering)
+    # 2. CALLOUT PROYECTOS ESPECIALIZADOS
     tbl_callout = doc.add_table(rows=1, cols=1)
     tbl_callout.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl_callout.autofit = False
     cell_box = tbl_callout.rows[0].cells[0]
     cell_box.width = Inches(7.1)
-    set_cell_margins(cell_box, top=100, bottom=110, left=140, right=140)
+    set_cell_margins(cell_box, top=90, bottom=95, left=140, right=140)
     set_cell_shading(cell_box, "F0F4F8")
     set_cell_border_left(cell_box, "1C3D5A", sz="24")
-    
+
     p_box_title = cell_box.paragraphs[0]
     p_box_title.paragraph_format.space_before = Pt(0)
     p_box_title.paragraph_format.space_after = Pt(2)
-    r_c_title = p_box_title.add_run("Práctica de Consultoría Independiente & Soluciones Especializadas (Servicios por Proyecto en Paralelo)")
+    r_c_title = p_box_title.add_run("Práctica de Proyectos Especializados de IA, Arquitectura & Gobernanza de Datos")
     r_c_title.font.name = "Calibri"
     r_c_title.font.size = Pt(9.5)
     r_c_title.font.bold = True
@@ -449,33 +468,35 @@ def build_cv_docx(output_path):
     p_box_desc.paragraph_format.space_before = Pt(0)
     p_box_desc.paragraph_format.space_after = Pt(0)
     p_box_desc.paragraph_format.line_spacing = 1.15
-    r_c_desc = p_box_desc.add_run("Entregables de consultoría técnica externa, diseño de arquitectura e ingeniería de software desarrollados de manera independiente y por proyecto en paralelo al rol corporativo.")
+    r_c_desc = p_box_desc.add_run("Diseño de arquitectura, implementación de soluciones de IA aplicada e ingeniería de software entregados por proyecto.")
     r_c_desc.font.name = "Calibri"
     r_c_desc.font.size = Pt(8.5)
     r_c_desc.font.color.rgb = RGBColor(0x57, 0x60, 0x6A)
 
-    # 2.1 ROL CONSULTORÍA INDEPENDIENTE
+    # 2.1 PROYECTOS ESPECIALIZADOS
     add_job_header(
         doc,
-        "Consultor Independiente de Soluciones de IA, Software & Resiliencia",
+        "Arquitecto de Soluciones de IA, Software & Resiliencia",
         "Dic 2025 – Jul 2026",
-        "Práctica Independiente / Consultoría Externa · CDMX / Remoto · Servicios Acotados por Proyecto"
+        "Proyectos especializados · CDMX / Remoto"
     )
     add_bullet_point(doc, [
-        ("Arquitectura RAG On-Premise & IA Generativa Legal (Ene 2026 – Jul 2026): ", True),
-        ("Diseñé e implementé la solución de IA 100% local de extremo a extremo para despacho jurídico, integrando motor RAG con base vectorial particionada por expediente y fine-tuning de Gemma 4 27B sobre hardware Mac Studio M4 Max (64GB). Reduje los tiempos de consulta de ", False),
+        ("Arquitectura RAG On-Premise & Optimización de Costos de Inferencia Legal (Ene 2026 – Jul 2026): ", True),
+        ("Diseñé e implementé solución de IA 100% local de extremo a extremo para despacho jurídico, integrando motor RAG con base vectorial particionada por expediente y ajuste de Gemma 4 27B sobre hardware Mac Studio M4 Max (64GB). Reduje tiempos de consulta de ", False),
         ("días a 2.4 segundos", True),
-        (" con $0 en costos de APIs y total soberanía de datos confidenciales.", False)
+        (" con ", False),
+        ("$0 en costos recurrentes de APIs", True),
+        (" y 100% soberanía de datos confidenciales.", False)
     ])
     add_bullet_point(doc, [
         ("Ingeniería de Software Web & Automatización de Operaciones (Ene 2026 – May 2026): ", True),
-        ("Ejecuté Gap Analysis y mapeo As-Is/To-Be en ArchiMate para coordinación operativa técnica; diseñé y desarrollé aplicación web responsive (Python, REST API, chatbot automatizado) bajo control de versiones en Git y despliegue contenerizado en Docker, eliminando fricción operativa y canales informales.", False)
+        ("Ejecuté Gap Analysis y mapeo As-Is/To-Be en ArchiMate para coordinación operativa técnica; diseñé y desarrollé aplicación web responsive (Python, API REST, asistente automatizado) con control de versiones en Git y despliegue en Docker, reduciendo fricción operativa.", False)
     ])
     add_bullet_point(doc, [
         ("Arquitectura de Datos Segura, RBAC & Resiliencia ISO 27001 (Dic 2025): ", True),
-        ("Diseñé la migración de activos críticos dispersos hacia un servidor NAS centralizado con alta disponibilidad, definiendo matriz estricta de control de acceso por roles (RBAC) y esquemas automatizados de respaldo 3-2-1.", False)
+        ("Diseñé la migración de activos críticos dispersos hacia un servidor NAS centralizado en alta disponibilidad, definiendo matriz de control de acceso por roles (RBAC) y respaldos automatizados 3-2-1.", False)
     ])
-    add_tools_line(doc, "RAG On-Premise, Gemma 4 27B, Vector DB, Hardware Sizing M4 Max, Python, Docker, Git, As-Is / To-Be, BPMN 2.0, NAS, RBAC, ISO 27001")
+    add_tools_line(doc, "RAG On-Premise, Gemma 4 27B, ChromaDB / FAISS, Hardware Sizing M4 Max, FinOps de IA, Python, Docker, Git, As-Is / To-Be, BPMN 2.0, NAS, RBAC, ISO 27001")
 
     # 3. TIC DEFENSE
     add_job_header(
@@ -514,14 +535,14 @@ def build_cv_docx(output_path):
         ("), documentando flujos en BPMN 2.0 y criterios de aceptación para el software.", False)
     ])
     add_bullet_point(doc, [
-        ("Validé entregas de desarrollo, coordiné pruebas de usuario y lideré la estrategia de gestión del cambio institucional para adopción nacional.", False)
+        ("Validé entregas de desarrollo, coordiné pruebas de usuario (UAT) y lideré la estrategia de gestión del cambio institucional para adopción nacional.", False)
     ])
-    add_tools_line(doc, "As-Is / To-Be / Gap Analysis, Requerimientos Funcionales/Técnicos, BPMN 2.0, e-Procurement, Enlace Negocio-TI, Gestión del Cambio")
+    add_tools_line(doc, "As-Is / To-Be / Gap Analysis, Requerimientos Funcionales/Técnicos, BPMN 2.0, e-Procurement, Enlace Negocio-TI, UAT, Gestión del Cambio")
 
     # ----------------------------------------------------
-    # EDUCACIÓN Y CERTIFICACIONES
+    # EDUCACIÓN, CERTIFICACIONES E IDIOMAS
     # ----------------------------------------------------
-    add_section_heading(doc, "Educación y certificaciones")
+    add_section_heading(doc, "Educación, certificaciones e idiomas")
 
     # Certificación destacada: Google Cloud - Gemini Enterprise Agent Development
     tbl_cert = doc.add_table(rows=1, cols=1)
@@ -560,7 +581,6 @@ def build_cv_docx(output_path):
     r_cert_meta.font.color.rgb = RGBColor(0x57, 0x60, 0x6A)
     add_hyperlink(p_cert_meta, "https://www.credly.com/go/S70DahCE", "Verificar credencial en Credly", color="1C3D5A")
 
-    # Sub-certificaciones (skill badges componentes)
     p_sub_label = cell_cert.add_paragraph()
     p_sub_label.paragraph_format.space_before = Pt(6)
     p_sub_label.paragraph_format.space_after = Pt(2)
@@ -596,6 +616,11 @@ def build_cv_docx(output_path):
             "TOGAF® 9 Training Course — Level 1 y 2 Combinado",
             "Enterprise Architecture ADM Framework",
             "Formación especializada"
+        ),
+        (
+            "Idiomas",
+            "Español: Nativo  ·  Inglés: Técnico / Intermedio (lectura y documentación técnica fluida)",
+            ""
         )
     ]
 
@@ -605,13 +630,13 @@ def build_cv_docx(output_path):
         tbl_edu.autofit = False
         tbl_edu.rows[0].cells[0].width = Inches(5.1)
         tbl_edu.rows[0].cells[1].width = Inches(2.0)
-        
+
         for cell in tbl_edu.rows[0].cells:
             clear_cell_borders(cell)
             set_cell_margins(cell, top=0, bottom=0, left=0, right=0)
-        
+
         p_deg = tbl_edu.rows[0].cells[0].paragraphs[0]
-        p_deg.paragraph_format.space_before = Pt(3)
+        p_deg.paragraph_format.space_before = Pt(4)
         p_deg.paragraph_format.space_after = Pt(1)
         p_deg.paragraph_format.keep_with_next = True
         r_d = p_deg.add_run(degree)
@@ -621,7 +646,7 @@ def build_cv_docx(output_path):
         r_d.font.color.rgb = RGBColor(0x1F, 0x23, 0x28)
 
         p_yr = tbl_edu.rows[0].cells[1].paragraphs[0]
-        p_yr.paragraph_format.space_before = Pt(3)
+        p_yr.paragraph_format.space_before = Pt(4)
         p_yr.paragraph_format.space_after = Pt(1)
         p_yr.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         p_yr.paragraph_format.keep_with_next = True
@@ -646,7 +671,7 @@ def build_cv_docx(output_path):
     f_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     f_p.paragraph_format.space_before = Pt(0)
     f_p.paragraph_format.space_after = Pt(0)
-    f_run = f_p.add_run("Marcos Cruz Amaya  |  Curriculum Vitae  |  mark.cos90@gmail.com")
+    f_run = f_p.add_run("Marcos Cruz Amaya  |  AI Solutions Architect & Especialista en IA  |  mark.cos90@gmail.com")
     f_run.font.name = "Calibri"
     f_run.font.size = Pt(8.0)
     f_run.font.color.rgb = RGBColor(0x8A, 0x8F, 0x98)
@@ -654,5 +679,7 @@ def build_cv_docx(output_path):
     doc.save(output_path)
     print(f"Document saved successfully to {output_path}")
 
+
 if __name__ == "__main__":
-    build_cv_docx("/Users/mark/Documents/Portafolio/CV_Marcos_Cruz_Amaya.docx")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    build_cv_docx(os.path.join(script_dir, "CV_Marcos_Cruz_Amaya.docx"))
